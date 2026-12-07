@@ -126,12 +126,18 @@ function drawGoals(ctx) {
     ctx.arc(top.x, top.y, 3.5, 0, Math.PI * 2);
     ctx.arc(bot.x, bot.y, 3.5, 0, Math.PI * 2);
     ctx.fill();
-    // Label the end, just above the goal mouth so it never collides
-    // with a player standing in front of the goal.
+    // Label the end, just above the goal mouth, aligned so it never
+    // runs off the pitch or under the side panel.
     ctx.fillStyle = 'rgba(248,250,252,0.75)';
     ctx.font = 'bold 11px system-ui, sans-serif';
+    if (team === 0) {
+      ctx.textAlign = 'left';
+      ctx.fillText('QUAY END', top.x + 8, top.y - 14);
+    } else {
+      ctx.textAlign = 'right';
+      ctx.fillText('PIER END', top.x - 8, top.y - 14);
+    }
     ctx.textAlign = 'center';
-    ctx.fillText(team === 0 ? 'QUAY END' : 'PIER END', top.x, top.y - 14);
     void sx;
   }
 }
